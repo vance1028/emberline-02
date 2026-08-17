@@ -67,7 +67,7 @@ func (w *WorkOrder) Clone() *WorkOrder {
 		c.Parts = append([]PartReservation(nil), w.Parts...)
 	}
 	if len(w.History) > 0 {
-		c.History = w.History
+		c.History = append([]WorkOrderEvent(nil), w.History...)
 	}
 	if w.AssignedAt != nil {
 		t := *w.AssignedAt
